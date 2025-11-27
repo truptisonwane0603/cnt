@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/header :: headfrag">
+  <style>
+    .certificate {
+      border: 2px solid #333;
+      padding: 30px;
+      margin-top: 20px;
+      background: #fff;
+      border-radius: 8px;
+    }
+    .affil { font-size: 14px; font-weight:600; }
+    .title { font-size: 22px; font-weight:800; }
+    .small { font-size: 13px; }
+    @media print {
+      .btn-print { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div th:replace="fragments/header :: navfrag"></div>
+
+  <div class="container certificate">
+    <div class="text-center">
+      <h4 class="title">Vishwakarma Institute of Technology, Pune</h4>
+      <p class="affil">Affiliated to Savitribai Phule Pune University (SPPU)</p>
+      <hr/>
+      <h5>Result Certificate of Excellence</h5>
+    </div>
+
+    <div class="row mt-3">
+      <div class="col-md-6"><strong>Name:</strong> <span th:text="${student.name}"></span></div>
+      <div class="col-md-6"><strong>PRN:</strong> <span th:text="${student.prn}"></span></div>
+      <div class="col-md-6"><strong>Branch:</strong> <span th:text="${student.branch}"></span></div>
+      <div class="col-md-6"><strong>Year:</strong> <span th:text="${student.year}"></span></div>
+    </div>
+
+    <div class="table-responsive mt-3">
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Subject</th><th>MSE (30)</th><th>ESE (70)</th><th>Total (100)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ANN</td>
+            <td th:text="${student.annMse}">0</td>
+            <td th:text="${student.annEse}">0</td>
+            <td th:text="${(student.annMse?:0) + (student.annEse?:0)}">0</td>
+          </tr>
+          <tr>
+            <td>CN</td>
+            <td th:text="${student.cnMse}">0</td>
+            <td th:text="${student.cnEse}">0</td>
+            <td th:text="${(student.cnMse?:0) + (student.cnEse?:0)}">0</td>
+          </tr>
+          <tr>
+            <td>DAA</td>
+            <td th:text="${student.daaMse}">0</td>
+            <td th:text="${student.daaEse}">0</td>
+            <td th:text="${(student.daaMse?:0) + (student.daaEse?:0)}">0</td>
+          </tr>
+          <tr>
+            <td>CC</td>
+            <td th:text="${student.ccMse}">0</td>
+            <td th:text="${student.ccEse}">0</td>
+            <td th:text="${(student.ccMse?:0) + (student.ccEse?:0)}">0</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="3">Total Marks (out of 400)</th>
+            <th th:text="${student.totalMarks}">0</th>
+          </tr>
+          <tr>
+            <th colspan="3">CGPA (out of 10)</th>
+            <th th:text="${student.cgpa}">0.00</th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <div class="text-end mt-4">
+      <button onclick="window.print()" class="btn btn-primary btn-print">Print Certificate</button>
+      <a href="/list" class="btn btn-secondary btn-print">Back to List</a>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

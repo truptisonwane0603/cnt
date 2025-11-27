@@ -1,0 +1,2 @@
+Hello, this is a test file.
+This file will be sent using TCP File Transfer.
